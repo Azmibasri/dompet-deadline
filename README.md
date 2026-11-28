@@ -70,6 +70,35 @@ dompet-deadline/
     └── test/java/com/dompetdeadline/service/
         └── DompetServiceTest.java
 
+```
+
+## Prasyarat
+
+- **Java Development Kit (JDK):** Versi 11 atau lebih baru (dikembangkan pada JDK 22.0.1 dengan target kompilasi Java 11).
+- **Apache Maven:** Versi 3.8 atau lebih baru.
+- **IDE yang Disarankan:** Visual Studio Code (dengan Extension Pack for Java) atau IntelliJ IDEA.
+
+## Cara Menjalankan Program
+
+### Melalui IntelliJ IDEA atau VS Code
+1. Clone repositori ini lalu buka folder `dompet-deadline` sebagai proyek Maven.
+2. Tunggu proses sinkronisasi dependensi `pom.xml` selesai.
+3. Jalankan metode `main` pada kelas `com.dompetdeadline.Main`.
+
+### Melalui Command Line (Terminal / PowerShell)
+Kompilasi, jalankan unit test JUnit, dan bangun berkas executable JAR:
+
+    mvn clean package
+
+Jalankan aplikasi dari berkas JAR hasil build:
+
+    java -jar target/dompet-deadline-1.0.0.jar
+
+Atau unduh langsung berkas `dompet-deadline-1.0.0.jar` dari halaman **GitHub Releases** lalu jalankan:
+
+    java -jar dompet-deadline-1.0.0.jar
+
+## Contoh Output
 
 ### 1. Dashboard & Grafik Batang Pengeluaran
 <img src="docs/dashboard.png" alt="Dashboard Dompet Deadline" width="750" />
@@ -82,3 +111,21 @@ dompet-deadline/
 
 ### 4. Skenario Validasi Menolak Input Tidak Valid
 <img src="docs/validasi-error.png" alt="Validasi Input Gagal" width="750" />
+
+## Nilai Default
+
+Ketika input pengguna tidak valid pada form (misalnya jumlah uang <= 0, bukan angka, atau format tanggal salah), aplikasi **menolak penyimpanan** dan menampilkan dialog pesan kesalahan yang menjelaskan cara memperbaikinya. Sementara itu, pada lapisan model dan pemetaan data, beberapa nilai default aman diterapkan untuk menjaga stabilitas sistem:
+
+- **Prioritas Tugas:** Jika bernilai `null` atau tidak dikenali pada `Prioritas.fromString(...)`, nilai default adalah `Prioritas.SEDANG`.
+- **Jenis Transaksi:** Jika bernilai `null` atau tidak dikenali pada `JenisTransaksi.fromString(...)`, nilai default adalah `JenisTransaksi.PENGELUARAN`.
+- **Tugas Terkait pada Transaksi (`tugasId`):** Default `null` (`(Tidak terkait tugas)`) jika transaksi tidak berhubungan dengan tugas kuliah.
+- **Catatan Transaksi:** Default string kosong (`""`) jika bernilai `null`.
+- **Total Biaya Tugas:** Default `0L` (dan dipastikan tidak kurang dari `0L`) jika belum ada pengeluaran terkait.
+- **Kategori Awal:** Saat database pertama kali dibuat, sistem otomatis mengisi 8 kategori dasar mahasiswa (Uang Saku, Beasiswa, Freelance, Makan & Minum, Cetak & Fotokopi, Alat Tulis & Bahan, Transportasi, Internet & Kuota).
+
+## Batasan dan Pengembangan Lanjutan
+
+- Belum mendukung fitur **Impor CSV** untuk memuat data transaksi massal dari berkas eksternal.
+- Belum tersedia tombol ganti **tema terang/gelap (FlatLaf)** yang tersimpan antar-sesi.
+- Belum memiliki **kotak pencarian dan filter lanjutan** (berdasarkan rentang tanggal, kategori, atau prioritas tugas).
+- Belum menyediakan fitur **anggaran bulanan per kategori** beserta peringatan saat mendekati batas, maupun pemaketan installer native menggunakan `jpackage`.
